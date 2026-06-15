@@ -1,0 +1,27 @@
+.btn.btn-primary {
+    background-color: #727CF5;
+    border-color: #727CF5;
+}
+
+body {
+    /* background: url('../../public/image/bg.webp') no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover; */
+    background-color: #FAF9F6;
+}
+
+@media (max-width: 4096px) {
+    .fs-1 {
+        font-size: 8em !important;
+    }
+
+    .fs-6 {
+        font-size: 3em !important;
+    }
+
+    label {
+        font-size: 3em !important;
+    }
+}
