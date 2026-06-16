@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreFreedomwallRequest;
-use App\Http\Requests\UpdateFreedomwallRequest;
 use App\{
     Models\Freedomwall,
     Services\FreedomwallService,
@@ -34,17 +33,4 @@ class FreedomwallController extends Controller
             ->with('success', 'Posted successfully!');
     }
 
-    public function edit(Freedomwall $freedomwall)
-    {
-        return view('freedom.edit', compact('freedomwall'));
-    }
-
-    public function update(StoreFreedomwallRequest $request, $freedomwall)
-    {
-        $id = Freedomwall::findOrFail($freedomwall);
-        $this->freedomwallService->update($id, $request->validated());
-
-        return redirect()->route('freedomwall.edit', $id)
-            ->with('success', 'Post updated successfully!');
-    }
 }
