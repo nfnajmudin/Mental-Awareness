@@ -2,17 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\{
-    Http\Request,
-    Support\Facades\Auth,
-};
-use App\{
-    Models\Question,
-    Models\Answer,
-    Models\Recommendation,
-    Models\Summary,
-    Models\Response,
-};
+use App\Models\Answer;
+use App\Models\Recommendation;
+use App\Models\Response;
+use App\Models\Summary;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
@@ -24,38 +18,30 @@ class HomeController extends Controller
     public function index()
     {
         $user = Auth::user()->id;
-        $listOfAnswer = Answer::with('question')->get();
-        $recommendations = Recommendation::getRecommendationPerUser($user);
-        $recomCheck = Recommendation::recommendationCheck($user);
-        $summary = Summary::getSummary($user)->get();
-    
+        $listOfAnswer = Answer::with('question')
+            ->get()
+            ->sortBy([
+                ['question.category', 'asc'],
+                ['question_id', 'asc'],
+                ['score', 'asc'],
+            ]);
+        $summary = Summary::where('user_id', $user)->first();
+
         return view('home', compact(
             'listOfAnswer',
-            'recommendations',
-            'recomCheck',
             'summary'
         ));
     }
+
     public function answerAgain()
     {
         $user = Auth::user()->id;
-        
-            Response::where('user_id', $user)->delete(); // Delete all responses for the user
-            Recommendation::where('user_id', $user)->delete(); // Delete all recommendations for the user
-            Summary::where('user_id', $user)->delete(); // Delete all summaries for the user
-        
 
-        $listOfAnswer = Answer::with('question')->get();
-        $recommendations = Recommendation::getRecommendationPerUser($user);
-        $recomCheck = Recommendation::recommendationCheck($user);
-        $summary = Summary::getSummary($user)->get();
-    
-        return view('home', compact(
-            'listOfAnswer',
-            'recommendations',
-            'recomCheck',
-            'summary'
-        ));
-    
-}
+        Recommendation::where('user_id', $user)->delete();
+        Response::where('user_id', $user)->delete();
+        Summary::where('user_id', $user)->delete();
+
+        return redirect()->route(Auth::user()->role.'.dashboard')
+            ->with('success', 'You can now complete the assessment again.');
+    }
 }

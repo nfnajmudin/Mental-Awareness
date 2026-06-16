@@ -38,3 +38,34 @@ body {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
+
+.score-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.dass-scale-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.dass-scale-item .description {
+    margin-left: 15px;
+}
+
+.dass-scale-item .description .english {
+    font-weight: 600;
+}
+
+.dass-scale-item .description .malay {
+    color: #6c757d;
+    font-style: italic;
+}

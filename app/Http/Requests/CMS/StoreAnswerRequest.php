@@ -10,13 +10,14 @@ class StoreAnswerRequest extends FormRequest
     {
         return true;
     }
-    
+
     public function rules(): array
     {
         return [
-            'question_id'   =>  ['required', 'numeric', 'exists:questions,id'],
-            'name'          =>  ['required', 'string', 'max:255'],
-            'remarks'       =>  ['required', 'string', 'max:255'],
+            'question_id' => ['required', 'numeric', 'exists:questions,id'],
+            'name' => ['required', 'string', 'max:255'],
+            'remarks' => ['required', 'string', 'max:255'],
+            'score' => ['required', 'integer', 'between:0,3'],
         ];
     }
 }

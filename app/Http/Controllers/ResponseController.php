@@ -3,10 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreResponseRequest;
-use App\Http\Requests\UpdateResponseRequest;
-use App\Models\Response;
 use App\Services\ResponseService;
-use App\Models\Answer;
 use Illuminate\Support\Facades\Auth;
 
 class ResponseController extends Controller
@@ -21,13 +18,9 @@ class ResponseController extends Controller
     public function store(StoreResponseRequest $request)
     {
         $user = Auth::user();
-        $recommendations = $this->responseService->storeResponses($user, $request->validated()['responses']);
+        $this->responseService->storeResponses($user, $request->validated()['responses']);
 
-        return redirect()->route($user->role . '.dashboard')->with([
-            'success' => 'Your responses have been saved successfully!',
-            'recommendations' => $recommendations
-        ]);
+        return redirect()->route($user->role.'.dashboard')
+            ->with('success', 'Your assessment has been scored successfully.');
     }
-   
-
 }

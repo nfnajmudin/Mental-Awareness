@@ -24,6 +24,18 @@
                         </div>
                     </div>
                     @endif
+                    @if($pageTitle === 'question')
+                    <div class="row mb-3">
+                        <label for="category" class="col-md-4 col-form-label text-md-end">{{ __('Category') }}</label>
+                        <div class="col-md-6">
+                            <select name="category" id="category" class="form-select" required>
+                                @foreach($categories as $value => $label)
+                                    <option value="{{ $value }}" @selected(old('category') === $value)>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    @endif
                     <div class="row mb-3">
                         <label for="name" class="col-md-4 col-form-label text-md-end">{{ __($pageTitle . ' name') }}</label>
                         <div class="col-md-6">
@@ -32,6 +44,15 @@
                             required autocomplete="name" autofocus>
                         </div>
                     </div>
+                    @if($pageTitle === 'answer')
+                    <div class="row mb-3">
+                        <label for="score" class="col-md-4 col-form-label text-md-end">{{ __('Score') }}</label>
+                        <div class="col-md-6">
+                            <input id="score" type="number" min="0" max="3" class="form-control"
+                                name="score" value="{{ old('score', 0) }}" required>
+                        </div>
+                    </div>
+                    @endif
 
                     <div class="row mb-3">
                         <label for="remarks" class="col-md-4 col-form-label text-md-end">{{ __('Remarks') }}</label>

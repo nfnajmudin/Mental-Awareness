@@ -1,0 +1,77 @@
+[
+  {
+    "category": "depression",
+    "severity": "Normal",
+    "recommendation": "Continue routines that support your emotional wellbeing."
+  },
+  {
+    "category": "depression",
+    "severity": "Mild",
+    "recommendation": "Monitor changes in mood and maintain healthy sleep, activity, and social routines."
+  },
+  {
+    "category": "depression",
+    "severity": "Moderate",
+    "recommendation": "Consider discussing persistent low mood with a counselor or qualified mental health professional."
+  },
+  {
+    "category": "depression",
+    "severity": "Severe",
+    "recommendation": "Seek support from a qualified mental health professional and reach out to trusted people."
+  },
+  {
+    "category": "depression",
+    "severity": "Extremely Severe",
+    "recommendation": "Arrange prompt professional mental health support. Seek urgent help if you feel unsafe."
+  },
+  {
+    "category": "anxiety",
+    "severity": "Normal",
+    "recommendation": "Continue routines that help you feel calm, connected, and well rested."
+  },
+  {
+    "category": "anxiety",
+    "severity": "Mild",
+    "recommendation": "Monitor anxiety symptoms and practice steady breathing, sleep, and activity routines."
+  },
+  {
+    "category": "anxiety",
+    "severity": "Moderate",
+    "recommendation": "Consider discussing recurring anxiety symptoms with a counselor or qualified professional."
+  },
+  {
+    "category": "anxiety",
+    "severity": "Severe",
+    "recommendation": "Seek professional support for anxiety symptoms and use trusted social support."
+  },
+  {
+    "category": "anxiety",
+    "severity": "Extremely Severe",
+    "recommendation": "Arrange prompt professional support for severe anxiety symptoms."
+  },
+  {
+    "category": "stress",
+    "severity": "Normal",
+    "recommendation": "Continue healthy routines that help you manage everyday demands."
+  },
+  {
+    "category": "stress",
+    "severity": "Mild",
+    "recommendation": "Monitor stress and make time for rest, movement, and manageable daily priorities."
+  },
+  {
+    "category": "stress",
+    "severity": "Moderate",
+    "recommendation": "Consider discussing persistent stress with a counselor and review avoidable pressures."
+  },
+  {
+    "category": "stress",
+    "severity": "Severe",
+    "recommendation": "Seek professional support and reduce workload or other pressures where possible."
+  },
+  {
+    "category": "stress",
+    "severity": "Extremely Severe",
+    "recommendation": "Arrange prompt professional support for severe and persistent stress symptoms."
+  }
+]

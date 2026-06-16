@@ -26,7 +26,7 @@
                                         {{ session('success') }}
                                     </div>
                                 @endif
-                                <form method="POST" action="{{ route('login') }}">
+                                <form method="POST" action="{{ route('login.check') }}">
                                     @csrf
                                     <div class="row mb-3">
                                         <label for="user_name" class="col-md-4 col-form-label text-md-end">{{ __('Username') }}</label>

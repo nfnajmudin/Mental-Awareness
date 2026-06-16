@@ -10,9 +10,11 @@ class Question extends Model
     use HasFactory;
 
     protected $table = 'questions';
+
     protected $fillable = [
         'name',
         'remarks',
+        'category',
         'created_by',
         'updated_by',
     ];
@@ -30,5 +32,15 @@ class Question extends Model
     public function updatedBy()
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function answers()
+    {
+        return $this->hasMany(Answer::class);
+    }
+
+    public function responses()
+    {
+        return $this->hasMany(Response::class);
     }
 }

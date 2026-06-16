@@ -53,6 +53,16 @@
                                             <i class="fa-solid fa-users mx-1"></i>Answer
                                         </a>
                                     </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route($userRole .'.assessment-setting.index') }}">
+                                            Assessment Settings
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route($userRole .'.recommendation-template.index') }}">
+                                            Recommendations
+                                        </a>
+                                    </li>
                                 </ul>
                             </li>
                         @endif

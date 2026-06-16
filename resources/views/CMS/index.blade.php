@@ -8,7 +8,7 @@
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#create{{ $pageTitle }}">
             Create a {{ $pageTitle }}
         </button>
-        @include('cms.create')
+        @include('CMS.create')
     </div>
     <div class="card shadow border-0">
         <div class="card-body">
@@ -41,6 +41,12 @@
                             <td>{{ $item->question->name ?? 'N/A' }}</td>
                         @endif
                         <td>{{ $item->name ?? 'N/A' }}</td>
+                        @if($pageTitle === 'question')
+                            <td>{{ $categories[$item->category] ?? ucfirst($item->category) }}</td>
+                        @endif
+                        @if($pageTitle === 'answer')
+                            <td>{{ $item->score }}</td>
+                        @endif
                         <td>{{ $item->remarks ?? 'N/A' }}</td>
                         <td>{{ $item->createdBy->full_name ?? 'N/A' }}</td>
                         <td>{{ $item->updatedBy->full_name ?? 'N/A' }}</td>
@@ -53,15 +59,13 @@
                                     <li>
                                         <a href="{{ route($userRole . '.' . $pageTitle . '.edit', [$pageTitle => $item->id]) }}" class="dropdown-item">Edit</a>
                                     </li>
-                                    @if($userRole === 'superadmin')
-                                        <li>
-                                            <form action="{{ route($userRole . '.' . $pageTitle . '.destroy', [$pageTitle => $item->id]) }}" method="POST" class="d-inline">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="dropdown-item" onclick="return confirm('Are you sure you want to delete this {{ $pageTitle }}?')">Delete</button>
-                                            </form>
-                                        </li>
-                                    @endif
+                                    <li>
+                                        <form action="{{ route($userRole . '.' . $pageTitle . '.destroy', [$pageTitle => $item->id]) }}" method="POST" class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="dropdown-item" onclick="return confirm('Are you sure you want to delete this {{ $pageTitle }}?')">Delete</button>
+                                        </form>
+                                    </li>
                                 </ul>
                             </div>
                         </td>
@@ -69,11 +73,13 @@
                     @endforeach
                 </tbody>
             </table>
-            <form action="{{ route('superadmin.table.seed') }}" method="post">
-                @csrf
-                <input type="hidden" name="seed" value="{{ $pageTitle }}">
-                <input type="submit" value="Seed" class="btn btn-primary">
-            </form>
+            @if($userRole === 'superadmin')
+                <form action="{{ route('superadmin.table.seed') }}" method="post">
+                    @csrf
+                    <input type="hidden" name="seed" value="{{ $pageTitle }}">
+                    <input type="submit" value="Seed sample data" class="btn btn-outline-primary">
+                </form>
+            @endif
         </div>
     </div>
 </div>

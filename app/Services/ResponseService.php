@@ -3,71 +3,81 @@
 namespace App\Services;
 
 use App\Models\Response;
-use App\Models\Recommendation;
 use App\Models\Summary;
-use App\Services\OpenAIService;
-use Illuminate\Support\Facades\Session;
+use App\Support\AssessmentOptions;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class ResponseService
 {
-    protected $openAIService;
+    public function __construct(
+        protected RecommendationService $recommendationService
+    ) {}
 
-    public function __construct(OpenAIService $openAIService)
+    public function storeResponses($user, array $responses): array
     {
-        $this->openAIService = $openAIService;
-    }
+        return DB::transaction(function () use ($user, $responses) {
+            $subtotals = array_fill_keys(array_keys(AssessmentOptions::CATEGORIES), 0);
 
-    public function storeResponses($user, $responses)
-    {
-        $recommendations = [];
-        $recommendationTexts = '';
+            foreach ($responses as $response) {
+                $storedResponse = Response::updateOrCreate(
+                    [
+                        'user_id' => $user->id,
+                        'question_id' => $response['question_id'],
+                    ],
+                    ['answer_id' => $response['answer_id']]
+                );
 
-        foreach ($responses as $response) {
-            // Store or update the response
-            $storedResponse = Response::updateOrCreate(
+                $storedResponse->loadMissing('question', 'answer');
+                $category = $storedResponse->question->category;
+
+                if (! array_key_exists($category, $subtotals)) {
+                    throw ValidationException::withMessages([
+                        'responses' => "Question {$storedResponse->question_id} has an invalid category.",
+                    ]);
+                }
+
+                $subtotals[$category] += $storedResponse->answer->score;
+            }
+
+            $results = [];
+
+            foreach (AssessmentOptions::CATEGORIES as $category => $label) {
+                $subtotal = $subtotals[$category];
+                $score = $subtotal * 2;
+                $setting = $this->recommendationService->classify($category, $score);
+
+                $results[$category] = [
+                    'category' => $label,
+                    'subtotal' => $subtotal,
+                    'score' => $score,
+                    'severity' => $setting->severity,
+                    'recommendations' => $this->recommendationService
+                        ->recommendations($category, $setting->severity),
+                ];
+            }
+
+            Summary::updateOrCreate(
+                ['user_id' => $user->id],
                 [
-                    'user_id' => $user->id,
-                    'question_id' => $response['question_id'],
-                ],
-                [
-                    'answer_id' => $response['answer_id'],
+                    'summary' => $this->buildSummary($results),
+                    'results' => $results,
                 ]
             );
 
-            // Generate individual recommendation
-            $questionText = $storedResponse->question->name;
-            $answerText = $storedResponse->answer->name;
-            $prompt = "Based on the answer: '$answerText' to the question: '$questionText', generate a mental health recommendation.";
+            return $results;
+        });
+    }
 
-            $recommendationText = $this->openAIService->generateResponse($prompt);
-
-            // Store each recommendation in the database
-            Recommendation::create([
-                'user_id' => $user->id,
-                'response_id' => $storedResponse->id,
-                'recommendation' => $recommendationText,
-            ]);
-
-            // Collect recommendation texts for summary generation
-            $recommendationTexts .= "Question: $questionText, Answer: $answerText, Recommendation: $recommendationText.\n";
-            
-            $recommendations[] = [
-                'question' => $questionText,
-                'answer' => $answerText,
-                'recommendation' => $recommendationText,
-            ];
-        }
-
-        // Generate a concise summary using OpenAI
-        $summaryPrompt = "Summarize the following recommendations in a cohesive narrative without using numbers or a list format. Make it a concise, continuous summary that captures the essence of all recommendations:\n" . $recommendationTexts;
-        $conciseSummary = $this->openAIService->generateResponse($summaryPrompt);
-
-        // Store the summary in the summaries table
-        Summary::updateOrCreate(
-            ['user_id' => $user->id],
-            ['summary' => $conciseSummary]
-        );
-
-        return $recommendations;
+    private function buildSummary(array $results): string
+    {
+        return collect($results)
+            ->map(fn (array $result) => sprintf(
+                '%s score: %d (%s).',
+                $result['category'],
+                $result['score'],
+                $result['severity']
+            ))
+            ->implode(' ');
     }
 }

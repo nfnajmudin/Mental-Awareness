@@ -10,8 +10,11 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             AdminSeeder::class,
+            NorfarhanSuperadminSeeder::class,
             QuestionSeeder::class,
             AnswerSeeder::class,
+            AssessmentSettingSeeder::class,
+            RecommendationTemplateSeeder::class,
         ]);
     }
 }

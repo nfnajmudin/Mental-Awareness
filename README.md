@@ -22,7 +22,7 @@ Users can complete a mental well-being assessment based on the Depression Anxiet
   * 2 = Applied to me to a considerable degree
   * 3 = Applied to me very much
 
-The assessment questions and scoring methodology adapted from the DASS assessment methodology used by MOH's MENTARI self-assessment platform:
+The assessment follows the DASS-21 scoring methodology (Depression, Anxiety, and Stress). Questions, severity ranges, and recommendations are managed through the CMS.
 
 https://mits.moh.gov.my/Modules/Patient/public-dass/
 
@@ -32,6 +32,17 @@ After completing the assessment, users receive categorized results related to:
 * Anxiety
 * Stress
 
+Category subtotals are multiplied according to the DASS-21 methodology.
+
+Results are then classified into:
+
+* Normal
+* Mild
+* Moderate
+* Severe
+* Extremely Severe
+
+Recommendations are generated using configurable CMS templates rather than AI-generated responses.
 ---
 
 ### 2. Mind Your Well-Being
@@ -83,6 +94,22 @@ Users can:
 * Edit their own posts
 
 The Freedom Wall is intended to encourage healthy self-expression and community engagement.
+
+---
+
+## Default Superadmin Account
+
+The project seeds a default superadmin account for administration purposes.
+
+Username: Norfarhan
+
+Password: 123456789
+
+If required, the account can be recreated using:
+
+```bash
+php artisan db:seed --class=NorfarhanSuperadminSeeder
+```
 
 ---
 

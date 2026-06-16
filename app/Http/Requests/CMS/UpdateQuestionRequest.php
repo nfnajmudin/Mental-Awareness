@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\CMS;
 
+use App\Support\AssessmentOptions;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateQuestionRequest extends FormRequest
 {
@@ -14,8 +16,14 @@ class UpdateQuestionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'  =>  ['required', 'string', 'max:255', 'unique:questions,name'],
-            'remarks'   =>  ['required', 'string', 'max:255'],
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('questions', 'name')->ignore($this->route('question')),
+            ],
+            'remarks' => ['required', 'string', 'max:255'],
+            'category' => ['required', Rule::in(array_keys(AssessmentOptions::CATEGORIES))],
         ];
     }
 }

@@ -38,12 +38,33 @@
                             </div>
                         </div>
                         @endif
+                        @if($pageTitle === 'question')
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12">
+                                <label for="category" class="form-label">Category:</label>
+                                <select name="category" id="category" class="form-select" required>
+                                    @foreach($categories as $value => $label)
+                                        <option value="{{ $value }}" @selected(old('category', $$pageTitle->category) === $value)>{{ $label }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        @endif
                         <div class="row">
                             <div class="col-lg-12 col-md-12">
                                 <label for="name" class="form-label">{{ $pageTitle }} name:</label>
                                 <input type="text" name="name" id="name" class="form-control" value="{{ $$pageTitle->name }}">
                             </div>
                         </div>
+                        @if($pageTitle === 'answer')
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12">
+                                <label for="score" class="form-label">Score:</label>
+                                <input type="number" min="0" max="3" name="score" id="score" class="form-control"
+                                    value="{{ old('score', $$pageTitle->score) }}" required>
+                            </div>
+                        </div>
+                        @endif
                         <div class="row">
                             <div class="col-lg-12 col-md-12">
                                 <label for="remarks" class="form-label">Remarks:</label>

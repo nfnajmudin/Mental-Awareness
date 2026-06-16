@@ -1,25 +1,24 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\CMS\AnswerController;
+use App\Http\Controllers\CMS\AssessmentSettingController;
+use App\Http\Controllers\CMS\QuestionController;
+use App\Http\Controllers\CMS\RecommendationTemplateController;
+use App\Http\Controllers\FreedomwallController;
+use App\Http\Controllers\GameController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PublicController;
+use App\Http\Controllers\ResponseController;
+use App\Http\Controllers\SeederController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\{
-    HomeController,
-    ResponseController,
-    PublicController,
-    SeederController,
-    FreedomwallController,
-    GameController,
-    Auth\RegisterController,
-    Auth\LoginController,
-    CMS\QuestionController,
-    CMS\AnswerController,
-};
 
-
-Route::get('/', function () { 
+Route::get('/', function () {
     return view('welcome');
 })->name('welcome');
 
-Auth::routes();
+Auth::routes(['login' => false, 'register' => false]);
 Route::get('/main', [PublicController::class, 'index'])
     ->name('main.page');
 Route::get('well-being', [PublicController::class, 'wellBeing'])
@@ -38,14 +37,14 @@ Route::post('Login/check', [LoginController::class, 'login'])
 Route::resource('/freedomwall', FreedomwallController::class);
 // Game
 Route::get('game/endless', [GameController::class, 'endless'])
-->name('game.endless');
+    ->name('game.endless');
 Route::get('game/flappy', [GameController::class, 'flappy'])
     ->name('game.flappy');
 Route::get('game/tictactoe', [GameController::class, 'tictactoe'])
     ->name('game.tictactoe');
 
 // answer again
-Route::get('/answeragain', [HomeController::class, 'answerAgain'])->name('abc');
+Route::post('/answeragain', [HomeController::class, 'answerAgain'])->name('assessment.reset');
 // Superadmin
 Route::middleware(['auth', 'role:superadmin'])
     ->prefix('superadmin')
@@ -53,9 +52,13 @@ Route::middleware(['auth', 'role:superadmin'])
     ->group(function () {
         Route::get('/dashboard', [HomeController::class, 'index'])
             ->name('dashboard');
-        Route::resource('question', QuestionController::class);
-        Route::resource('answer', AnswerController::class);
-        Route::resource('response', ResponseController::class);
+        Route::resource('question', QuestionController::class)->except(['create', 'show']);
+        Route::resource('answer', AnswerController::class)->except(['create', 'show']);
+        Route::resource('assessment-setting', AssessmentSettingController::class)
+            ->except(['show', 'create']);
+        Route::resource('recommendation-template', RecommendationTemplateController::class)
+            ->except(['show', 'create']);
+        Route::resource('response', ResponseController::class)->only('store');
         Route::post('/table-seed', [SeederController::class, 'seeder'])
             ->name('table.seed');
     });
@@ -67,7 +70,13 @@ Route::middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::get('/dashboard', [HomeController::class, 'index'])
             ->name('dashboard');
-        Route::resource('response', ResponseController::class);
+        Route::resource('question', QuestionController::class)->except(['create', 'show']);
+        Route::resource('answer', AnswerController::class)->except(['create', 'show']);
+        Route::resource('assessment-setting', AssessmentSettingController::class)
+            ->except(['show', 'create']);
+        Route::resource('recommendation-template', RecommendationTemplateController::class)
+            ->except(['show', 'create']);
+        Route::resource('response', ResponseController::class)->only('store');
     });
 
 // User
@@ -77,7 +86,6 @@ Route::middleware(['auth', 'role:user'])
     ->group(function () {
         Route::get('/dashboard', [HomeController::class, 'index'])
             ->name('dashboard');
-        Route::resource('response', ResponseController::class);
-        
+        Route::resource('response', ResponseController::class)->only('store');
 
     });

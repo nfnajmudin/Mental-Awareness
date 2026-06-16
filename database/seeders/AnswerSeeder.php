@@ -2,93 +2,40 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Answer;
 use App\Models\Question;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class AnswerSeeder extends Seeder
 {
     public function run()
     {
-        $answers = [
-            // Emotional State
-            [
-                'question' => "In the past two weeks, how often have you felt down, depressed, or hopeless?",
-                'options' => [
-                    'Not at all',
-                    'Several days',
-                    'More than half the days',
-                    'Nearly every day',
-                ]
-            ],
-            // Sleep Patterns
-            [
-                'question' => "How would you rate the quality of your sleep in the past week?",
-                'options' => [
-                    'Very poor',
-                    'Poor',
-                    'Good',
-                    'Excellent',
-                ]
-            ],
-            // Energy Levels
-            [
-                'question' => "How often do you feel exhausted or lacking energy throughout the day?",
-                'options' => [
-                    'Rarely',
-                    'Sometimes',
-                    'Often',
-                    'Always',
-                ]
-            ],
-            // Social Interaction
-            [
-                'question' => "How comfortable do you feel in social settings?",
-                'options' => [
-                    'Very uncomfortable',
-                    'Uncomfortable',
-                    'Comfortable',
-                    'Very comfortable',
-                ]
-            ],
-            // Stress Management
-            [
-                'question' => "How well are you able to manage stress in your daily life?",
-                'options' => [
-                    'Not well at all',
-                    'Somewhat well',
-                    'Well',
-                    'Very well',
-                ]
-            ],
-            // General Happiness
-            [
-                'question' => "Overall, how satisfied are you with your life right now?",
-                'options' => [
-                    'Very dissatisfied',
-                    'Dissatisfied',
-                    'Satisfied',
-                    'Very satisfied',
-                ]
-            ],
+        $options = [
+            ['name' => 'Did not apply to me at all', 'score' => 0],
+            ['name' => 'Applied to me to some degree', 'score' => 1],
+            ['name' => 'Applied to me to a considerable degree', 'score' => 2],
+            ['name' => 'Applied to me very much', 'score' => 3],
         ];
 
-        foreach ($answers as $answer) {
-            $question = Question::where('name', $answer['question'])->first();
+        $admin = User::where('role', 'superadmin')->firstOrFail();
 
-            if (!$question) {
-                continue; 
-            }
-
-            foreach ($answer['options'] as $option) {
-                Answer::create([
-                    'question_id' => $question->id,
-                    'name' => $option,
-                    'remarks' => 'Seeder generated',
-                    'created_by' => User::inRandomOrder()->first()->id,
-                    'updated_by' => User::inRandomOrder()->first()->id,
-                ]);
+        foreach (Question::all() as $question) {
+            foreach ($options as $option) {
+                Answer::updateOrCreate(
+                    [
+                        'question_id' => $question->id,
+                        'name' => $option['name'],
+                    ],
+                    [
+                        'question_id' => $question->id,
+                        'name' => $option['name'],
+                        'score' => $option['score'],
+                        'remarks' => 'Seeder generated',
+                        'created_by' => $admin->id,
+                        'updated_by' => $admin->id,
+                    ]
+                );
             }
         }
     }
