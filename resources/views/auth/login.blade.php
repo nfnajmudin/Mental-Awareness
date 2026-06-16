@@ -16,7 +16,7 @@
                             <div class="col-md-8">
                                 <div class="row text-center">
                                     <span class="fs-1 ">Sign in</span>
-                                    <span class="fs-6 text-body-secondary">Enter your email address and password to access admin panel.</span>
+                                    <span class="fs-6 text-body-secondary"></span>
                                     <span class="fs-6 mb-4">
                                         <a href="{{ route('registration') }}" class="text-decoration-none">Kindly create your account if you do not have one.</a>
                                     </span>

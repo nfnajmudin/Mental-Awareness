@@ -12,16 +12,50 @@ body {
     background-color: #FAF9F6;
 }
 
-@media (max-width: 4096px) {
-    .fs-1 {
-        font-size: 8em !important;
+.auth-page {
+    min-height: calc(100vh - 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 560px;
+    border-radius: 1rem;
+}
+
+.auth-card .card-body {
+    padding: 2rem;
+}
+
+.auth-card .form-label {
+    font-weight: 600;
+}
+
+.auth-card .form-control {
+    min-height: 46px;
+}
+
+.auth-card .form-check-label {
+    color: #495057;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.auth-submit {
+    min-height: 46px;
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .auth-page {
+        align-items: flex-start;
+        padding: 0.75rem;
     }
 
-    .fs-6 {
-        font-size: 3em !important;
-    }
-
-    label {
-        font-size: 3em !important;
+    .auth-card .card-body {
+        padding: 1.5rem;
     }
 }
