@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\CMS;
 
-use App\DataTables\UniversalDataTable;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CMS\StoreQuestionRequest;
 use App\Http\Requests\CMS\UpdateQuestionRequest;
@@ -20,14 +19,14 @@ class QuestionController extends Controller
         $this->questionService = $questionService;
     }
 
-    public function index(UniversalDataTable $dataTable)
+    public function index()
     {
         $data = Question::getAllQuestions();
         $pageTitle = 'question';
         $columns = ['Name', 'Category', 'Remarks', 'Created by', 'Updated by', 'Action'];
         $categories = AssessmentOptions::CATEGORIES;
 
-        return $dataTable->render('CMS.index', compact(
+        return view('CMS.index', compact(
             'data',
             'pageTitle',
             'columns',
